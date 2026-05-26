@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Cairo', sans-serif;
+  background-color: #ffffff;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+html[dir="rtl"] body {
+  font-family: 'Cairo', 'Inter', sans-serif;
+}
+
+/* Glassmorphism panels */
+.glass-panel {
+  @apply bg-white/40 backdrop-blur-md border border-white/20 rounded-xl shadow-soft;
+}
+
+.glass-panel-solid {
+  @apply bg-gradient-to-br from-white/95 to-white/90 backdrop-blur-sm border border-white/30 rounded-xl shadow-medium;
+}
+
+/* Government styled button */
+.btn-gov {
+  @apply px-6 py-3 font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2;
+}
+
+.btn-gov-primary {
+  @apply btn-gov bg-gov-500 text-white hover:bg-gov-600 active:scale-95 shadow-medium;
+}
+
+.btn-gov-secondary {
+  @apply btn-gov bg-gov-100 text-gov-500 hover:bg-gov-200 active:scale-95;
+}
+
+.btn-gov-outline {
+  @apply btn-gov border-2 border-gov-500 text-gov-500 hover:bg-gov-50 active:scale-95;
+}
+
+/* Card styling */
+.card-gov {
+  @apply bg-white border border-gov-100 rounded-lg shadow-soft hover:shadow-medium transition-all duration-300 overflow-hidden;
+}
+
+.card-gov-header {
+  @apply bg-gradient-to-r from-gov-50 to-gov-100 p-4 border-b border-gov-100;
+}
+
+/* Instruction box */
+.instruction-box {
+  @apply bg-orange-50 border-l-4 border-accent-orange p-4 rounded-r-lg;
+}
+
+.instruction-box-warning {
+  @apply bg-red-50 border-l-4 border-accent-red p-4 rounded-r-lg;
+}
+
+.instruction-box-success {
+  @apply bg-green-50 border-l-4 border-accent-green p-4 rounded-r-lg;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  @apply fixed inset-0 bg-black/40 backdrop-blur-sm z-40;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth transitions */
+a, button {
+  transition: all 300ms ease-in-out;
+}
+
+/* Government text hierarchy */
+.text-gov-header {
+  @apply text-3xl md:text-4xl font-bold text-gov-500;
+}
+
+.text-gov-subheader {
+  @apply text-xl md:text-2xl font-semibold text-gov-600;
+}
+
+.text-gov-body {
+  @apply text-base text-gray-700;
+}
+
+.text-gov-small {
+  @apply text-sm text-gray-600;
+}
+
+/* Badge styling */
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-warning {
+  @apply bg-orange-100 text-orange-800;
+}
+
+.badge-info {
+  @apply bg-blue-100 text-blue-800;
+}
+
+/* Animation classes */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slideInUp {
+  animation: slideInUp 0.5s ease-out;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
